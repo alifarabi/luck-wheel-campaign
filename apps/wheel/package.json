@@ -1,0 +1,13 @@
+{
+  "name": "wheel",
+  "version": "1.0.0",
+  "description": "Wheel of Fortune (spin) service",
+  "main": "src/main.ts",
+  "scripts": {
+    "start": "node dist/apps/wheel/src/main.js",
+    "start:dev": "nest start --watch wheel",
+    "build": "nest build wheel",
+    "lint": "eslint src/**/*.ts",
+    "test": "jest --projects=./apps/wheel"
+  }
+}

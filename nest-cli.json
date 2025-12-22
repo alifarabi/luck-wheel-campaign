@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "apps/luck-wheel-campaign/src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "webpack": true,
+    "tsConfigPath": "apps/luck-wheel-campaign/tsconfig.app.json"
+  },
+  "monorepo": true,
+  "root": "apps/luck-wheel-campaign",
+  "projects": {
+    "auth": {
+      "type": "application",
+      "root": "apps/auth",
+      "entryFile": "main",
+      "sourceRoot": "apps/auth/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/auth/tsconfig.app.json"
+      }
+    },
+    "contracts": {
+      "type": "library",
+      "root": "libs/contracts",
+      "entryFile": "index",
+      "sourceRoot": "libs/contracts/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/contracts/tsconfig.lib.json"
+      }
+    },
+    "luck-wheel-campaign": {
+      "type": "application",
+      "root": "apps/luck-wheel-campaign",
+      "entryFile": "main",
+      "sourceRoot": "apps/luck-wheel-campaign/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/luck-wheel-campaign/tsconfig.app.json"
+      }
+    },
+    "purchase": {
+      "type": "application",
+      "root": "apps/purchase",
+      "entryFile": "main",
+      "sourceRoot": "apps/purchase/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/purchase/tsconfig.app.json"
+      }
+    },
+    "points": {
+      "type": "application",
+      "root": "apps/points",
+      "entryFile": "main",
+      "sourceRoot": "apps/points/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/points/tsconfig.app.json"
+      }
+    },
+    "wheel": {
+      "type": "application",
+      "root": "apps/wheel",
+      "entryFile": "main",
+      "sourceRoot": "apps/wheel/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/wheel/tsconfig.app.json"
+      }
+    },
+    "user": {
+      "type": "application",
+      "root": "apps/user",
+      "entryFile": "main",
+      "sourceRoot": "apps/user/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/user/tsconfig.app.json"
+      }
+    }
+  }
+}

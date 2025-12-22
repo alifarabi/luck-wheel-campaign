@@ -1,0 +1,421 @@
+{
+  "info": {
+    "name": "Luck Wheel Campaign API",
+    "version": "1.0.0",
+    "description": "API collection for Luck Wheel Campaign microservices"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phoneNumber\": \"09123456789\",\n  \"password\": \"SecurePass123\",\n  \"referralCode\": null\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phoneNumber\": \"09123456789\",\n  \"password\": \"SecurePass123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Score Management",
+      "item": [
+        {
+          "name": "Get User Score",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/api/score/{{userId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "score", "{{userId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Balance",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/api/score/{{userId}}/balance",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "score", "{{userId}}", "balance"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Purchase",
+      "item": [
+        {
+          "name": "Create Purchase Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 250000,\n  \"description\": \"Test purchase\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/purchase/create",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "purchase", "create"]
+            },
+            "description": "Create a new purchase order. Returns checkoutUrl for mock payment simulation.\n\nPoints calculation:\n- amount > 200,000 → 2 points\n- amount > 100,000 → 1 point\n- else → 0 points"
+          }
+        },
+        {
+          "name": "Get Order Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/purchase/{{orderId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "purchase", "{{orderId}}"]
+            },
+            "description": "Get details of a specific order by orderId"
+          }
+        },
+        {
+          "name": "Get Purchase History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/purchase/history/me",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "purchase", "history", "me"]
+            },
+            "description": "Get purchase history for the authenticated user"
+          }
+        },
+        {
+          "name": "Mock Payment Confirmation (Success)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{orderId}}\",\n  \"token\": \"{{paymentToken}}\",\n  \"status\": \"success\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/purchase/mock-confirm",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "purchase", "mock-confirm"]
+            },
+            "description": "Simulate a successful payment. This will:\n1. Mark the order as PAID\n2. Award points to the user\n3. Return the order status with points earned and total points"
+          }
+        },
+        {
+          "name": "Mock Payment Confirmation (Failure)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{orderId}}\",\n  \"token\": \"{{paymentToken}}\",\n  \"status\": \"failure\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/purchase/mock-confirm",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "purchase", "mock-confirm"]
+            },
+            "description": "Simulate a failed payment. This will mark the order as FAILED without awarding points."
+          }
+        },
+        {
+          "name": "Mock Payment Checkout Page",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/mock-payments/checkout?token={{paymentToken}}&orderId={{orderId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["mock-payments", "checkout"],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{paymentToken}}"
+                },
+                {
+                  "key": "orderId",
+                  "value": "{{orderId}}"
+                }
+              ]
+            },
+            "description": "Opens the mock payment UI in browser. Click 'Simulate Success' or 'Simulate Failure' to test the payment flow.\n\nNote: This should be opened in a browser, not executed from Postman."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Referral",
+      "item": [
+        {
+          "name": "Apply Referral Code",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"referralCode\": \"ABC123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/referral/apply",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "referral", "apply"]
+            }
+          }
+        },
+        {
+          "name": "Validate Referral Code",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"referralCode\": \"ABC123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/referral/validate",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "referral", "validate"]
+            }
+          }
+        },
+        {
+          "name": "Get Referral Stats",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/api/referral/{{userId}}/stats",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "referral", "{{userId}}", "stats"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rewards",
+      "item": [
+        {
+          "name": "Get Reward History",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/api/reward/{{userId}}/history",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "reward", "{{userId}}", "history"]
+            }
+          }
+        },
+        {
+          "name": "Get Available Rewards",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/api/reward/{{userId}}/available",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "reward", "{{userId}}", "available"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Spin Wheel",
+      "item": [
+        {
+          "name": "Spin the Wheel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/spin/wheel",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "spin", "wheel"]
+            }
+          }
+        },
+        {
+          "name": "Get Spin History",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/api/spin/{{userId}}/history",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "spin", "{{userId}}", "history"]
+            }
+          }
+        },
+        {
+          "name": "Get Spin Statistics",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/api/spin/{{userId}}/stats",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "spin", "{{userId}}", "stats"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health & Status",
+      "item": [
+        {
+          "name": "API Health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/api/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "health"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "userId",
+      "value": "replace-with-actual-user-id"
+    },
+    {
+      "key": "token",
+      "value": "replace-with-jwt-token"
+    },
+    {
+      "key": "orderId",
+      "value": "replace-with-order-id-from-create-purchase"
+    },
+    {
+      "key": "paymentToken",
+      "value": "replace-with-payment-token-from-create-purchase"
+    }
+  ]
+}
